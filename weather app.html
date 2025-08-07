@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherNow | Live Weather App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: linear-gradient(135deg, #2193b0, #6dd5ed);
+      color: #fff;
+      text-align: center;
+      padding: 50px 20px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    p.subtitle {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      color: #f1f1f1;
+    }
+    input[type="text"] {
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      width: 260px;
+      max-width: 80%;
+      font-size: 1rem;
+      margin-right: 10px;
+    }
+    button {
+      padding: 12px 18px;
+      border: none;
+      background-color: #1f4068;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #122f4e;
+    }
+    .weather-box {
+      margin-top: 40px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      display: inline-block;
+      min-width: 300px;
+    }
+    .weather-box h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    .weather-box p {
+      font-size: 1.1rem;
+      margin: 6px 0;
+    }
+    footer {
+      margin-top: 60px;
+      font-size: 0.9rem;
+      color: #eee;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌤️ WeatherNow</h1>
+  <p class="subtitle">Get real-time weather updates by entering a location below.</p>
+
+  <input type="text" id="locationInput" placeholder="Enter city name">
+  <button onclick="getWeather()">Check Weather</button>
+
+  <div class="weather-box" id="weatherBox" style="display: none;">
+    <h2 id="city"></h2>
+    <p id="temperature"></p>
+    <p id="condition"></p>
+    <p id="humidity"></p>
+  </div>
+
+  <footer>
+    Prodigy InfoTech | Task-05 | Weather App | 2025
+  </footer>
+
+  <script>
+    async function getWeather() {
+      const apiKey = '337d98615efa4248b6e191525250708';
+      const location = document.getElementById('locationInput').value;
+      if (!location) return alert('Please enter a location.');
+
+      const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}`;
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.error) {
+          alert(data.error.message || 'Location not found');
+          return;
+        }
+
+        document.getElementById('city').innerText = `📍 ${data.location.name}, ${data.location.country}`;
+        document.getElementById('temperature').innerText = `🌡️ Temperature: ${data.current.temp_c} °C`;
+        document.getElementById('condition').innerText = `☁️ Condition: ${data.current.condition.text}`;
+        document.getElementById('humidity').innerText = `💧 Humidity: ${data.current.humidity}%`;
+
+        document.getElementById('weatherBox').style.display = 'block';
+      } catch (error) {
+        alert('Failed to fetch weather data. Please try again.');
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>
